@@ -9,16 +9,22 @@ CV — средний RMSE на шкале `log1p(SalePrice)` по валида�
 <details>
 <summary>Таблица результатов</summary>
 
-| Model | Exp | CV | LB |
+| Model | Exp + Flag | CV | LB |
 |---|---|---:|---:|
-| XGBoost | OHE + OE + TE | 0.11308 | — |
-| Voting (CatBoost, Ridge, XGBoost) | OHE + OE + TE | 0.10935 | — |
-| StackRidge (CatBoost, Ridge, XGBoost) | OHE + OE + TE | **0.10913** | — |
-| MLP | OHE + OE + TE | 0.1208 | — |
+| CatBoost RSCV | OHE + OE + TE · `False` | 0.1113 | 0.12729 |
+| CatBoost Baseline | OHE · `False` · with outliers | 0.1236 | 0.12574 |
+| CatBoost RSCV | OHE + OE + TE · `True` | 0.1107 | 0.12686 |
+| Ridge RSCV | OHE + OE + TE · `False` | 0.117512 | 0.16704 |
+| Forest RSCV | OHE + OE + TE · `True` | 0.128981 | 0.14289 |
+| KNN RSCV | NUM · `True` | 0.149878 | 0.16326 |
+| XGBoost RSCV | OHE + OE + TE · `True` | 0.1133 | 0.13222 |
+| DNN | OHE + OE + TE · `True` | 0.1208 | 0.1438 |
+| Voting (CatBoost, Ridge, XGBoost) | OHE + OE + TE · `True` | 0.10935 | 0.12693 |
+| StackRidge (CatBoost, Ridge, XGBoost) | OHE + OE + TE · `True` | **0.10913** | 0.12604 |
+| CatBoost RSCV with outliers | OHE + OE + TE · `True` | 0.1230 | **0.12275** |
+| DNN with outliers | OHE + OE + TE · `True` | 0.1465 | 0.14186 |
 
 </details>
-
-Оценки взяты из сохранённых выводов ноутбуков. Для XGBoost приведён лучший результат подбора гиперпараметров, для MLP — результат на 35-й эпохе. В сравнение вошли запуски с `FLAG = True`. Ноутбуки исключают из обучающей выборки дома с `GrLivArea > 4000` и `SalePrice < 300000`. При запуске `main.py` используется полный `train.csv`. [Эксперименты ML](notebooks/experiments/prices_ML.ipynb) · [Эксперименты DL](notebooks/experiments/prices_DL.ipynb)
 
 ## Эксперименты с признаками
 
