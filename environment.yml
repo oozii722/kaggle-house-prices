@@ -1,0 +1,23 @@
+name: hprices
+
+channels:
+  - defaults
+
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn>=1.9
+  - matplotlib
+  - seaborn
+  - jupyterlab
+  - ipykernel
+  - pip
+  - pip:
+      - torch
+      - catboost
+      - xgboost
+      - lightgbm
+      - plotly
+      - pygwalker

@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.cache/
+cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Conda / Virtual environments
+.venv/
+venv/
+
+# Data downloaded from Kaggle
+data/
+
+# Generated submissions and experiment output
+submission/
+catboost_info/
+
+# OS
+.DS_Store
+Thumbs.db
