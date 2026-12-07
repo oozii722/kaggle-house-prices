@@ -75,7 +75,12 @@ class FeatureEngineer(BaseEstimator,TransformerMixin):
         self.flag = Config.FLAG
 
         self.ohe = OneHotEncoder(handle_unknown='ignore', sparse_output=False)
-        self.TargetE = TargetEncoder(target_type='continuous', cv=KFold(n_splits=Config.CV_SPLITS, shuffle=Config.SHUFFLE,random_state=Config.RANDOM_STATE))
+        target_cv = KFold(
+            n_splits=Config.CV_SPLITS,
+            shuffle=Config.SHUFFLE,
+            random_state=Config.RANDOM_STATE if Config.SHUFFLE else None,
+        )
+        self.TargetE = TargetEncoder(target_type='continuous', cv=target_cv)
 
 
     def fit(self, X, y=None):

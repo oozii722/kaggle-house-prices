@@ -89,7 +89,7 @@ def get_cv():
     return KFold(
         n_splits=Config.CV_SPLITS,
         shuffle=Config.SHUFFLE,
-        random_state=Config.RANDOM_STATE,
+        random_state=Config.RANDOM_STATE if Config.SHUFFLE else None,
     )
 
 
