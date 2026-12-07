@@ -11,18 +11,18 @@ CV — средний RMSE на шкале `log1p(SalePrice)` по валида�
 
 | Model | Exp + Flag | CV | LB |
 |---|---|---:|---:|
-| CatBoost RSCV | OHE + OE + TE · `False` | 0.1113 | 0.12729 |
-| CatBoost Baseline | OHE · `False` · with outliers | 0.1236 | 0.12574 |
-| CatBoost RSCV | OHE + OE + TE · `True` | 0.1107 | 0.12686 |
-| Ridge RSCV | OHE + OE + TE · `False` | 0.117512 | 0.16704 |
-| Forest RSCV | OHE + OE + TE · `True` | 0.128981 | 0.14289 |
-| KNN RSCV | NUM · `True` | 0.149878 | 0.16326 |
-| XGBoost RSCV | OHE + OE + TE · `True` | 0.1133 | 0.13222 |
-| DNN | OHE + OE + TE · `True` | 0.1208 | 0.1438 |
+| CatBoost RSCV | OHE + OE + TE · `False` | 0.11130 | 0.12729 |
+| CatBoost Baseline with outliers | OHE · `False` | 0.12360 | 0.12574 |
+| CatBoost RSCV | OHE + OE + TE · `True` | 0.11070 | 0.12686 |
+| Ridge RSCV | OHE + OE + TE · `False` | 0.11751 | 0.16704 |
+| Forest RSCV | OHE + OE + TE · `True` | 0.12898 | 0.14289 |
+| KNN RSCV | NUM · `True` | 0.14988 | 0.16326 |
+| XGBoost RSCV | OHE + OE + TE · `True` | 0.11330 | 0.13222 |
+| DNN | OHE + OE + TE · `True` | 0.12080 | 0.14380 |
 | Voting (CatBoost, Ridge, XGBoost) | OHE + OE + TE · `True` | 0.10935 | 0.12693 |
 | StackRidge (CatBoost, Ridge, XGBoost) | OHE + OE + TE · `True` | **0.10913** | 0.12604 |
-| CatBoost RSCV with outliers | OHE + OE + TE · `True` | 0.1230 | **0.12275** |
-| DNN with outliers | OHE + OE + TE · `True` | 0.1465 | 0.14186 |
+| CatBoost RSCV with outliers | OHE + OE + TE · `True` | 0.12300 | **0.12275** |
+| DNN with outliers | OHE + OE + TE · `True` | 0.14650 | 0.14186 |
 
 </details>
 
