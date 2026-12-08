@@ -21,8 +21,11 @@ CV — средний RMSE на шкале `log1p(SalePrice)` по валида�
 | DNN | OHE + OE + TE · `True` | 0.12080 | 0.14380 |
 | Voting (CatBoost, Ridge, XGBoost) | OHE + OE + TE · `True` | 0.10935 | 0.12693 |
 | StackRidge (CatBoost, Ridge, XGBoost) | OHE + OE + TE · `True` | **0.10913** | 0.12604 |
-| CatBoost RSCV with outliers | OHE + OE + TE · `True` | 0.12300 | **0.12275** |
+| CatBoost RSCV with outliers | OHE + OE + TE · `True` | 0.12300 | 0.12275 |
 | DNN with outliers | OHE + OE + TE · `True` | 0.14650 | 0.14186 |
+| StackRidge (CatBoost, Ridge, XGBoost) with outliers | OHE + OE + TE · `True` | 0.12450 | **0.12232** |
+| Voting (CatBoost, Ridge, XGBoost) with outliers | OHE + OE + TE · `True` | 0.12350 | 0.12516 |
+| Ridge RSCV with outliers | OHE + OE + TE · `True` | 0.14140 | 0.14318 |
 
 </details>
 
